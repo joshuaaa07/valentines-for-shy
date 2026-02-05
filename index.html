@@ -1,0 +1,153 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<title>For Shy ✨</title>
+
+<style>
+  body {
+    margin: 0;
+    height: 100vh;
+    background: radial-gradient(circle at bottom, #0b132b, #000);
+    overflow: hidden;
+    font-family: Arial, sans-serif;
+    color: white;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    text-align: center;
+  }
+
+  .page {
+    display: none;
+    background: rgba(0,0,0,0.5);
+    padding: 30px;
+    border-radius: 20px;
+    width: 85%;
+    max-width: 400px;
+    animation: fade 1s ease;
+  }
+
+  .page.active {
+    display: block;
+  }
+
+  h1 {
+    margin-bottom: 20px;
+  }
+
+  button {
+    padding: 10px 20px;
+    margin: 10px;
+    border: none;
+    border-radius: 20px;
+    font-size: 16px;
+    cursor: pointer;
+  }
+
+  .yes {
+    background: #ff5fa2;
+    color: white;
+  }
+
+  .no {
+    background: #555;
+    color: white;
+  }
+
+  @keyframes fade {
+    from { opacity: 0; transform: translateY(20px); }
+    to { opacity: 1; transform: translateY(0); }
+  }
+
+  .star {
+    position: absolute;
+    background: white;
+    border-radius: 50%;
+    animation: twinkle 2s infinite alternate;
+  }
+
+  @keyframes twinkle {
+    from { opacity: 0.3; }
+    to { opacity: 1; }
+  }
+</style>
+</head>
+
+<body>
+
+<!-- PAGE 1 -->
+<div class="page active">
+  <h1>Be my Valentine? 💘</h1>
+  <button class="yes" onclick="nextPage()">Yes 💕</button>
+  <button class="no" onclick="nextPage()">No 😅</button>
+</div>
+
+<!-- PAGE 2 -->
+<div class="page">
+  <h1>Are you smiling right now? 😊</h1>
+  <button class="yes" onclick="nextPage()">Maybe 😳</button>
+  <button class="no" onclick="nextPage()">Not yet 🙈</button>
+</div>
+
+<!-- PAGE 3 -->
+<div class="page">
+  <h1>Can I steal 1 minute of your time? ⏳</h1>
+  <button class="yes" onclick="nextPage()">Okay 😌</button>
+</div>
+
+<!-- PAGE 4 -->
+<div class="page">
+  <h1>You make nights feel calmer 🌙</h1>
+  <button class="yes" onclick="nextPage()">…🥺</button>
+</div>
+
+<!-- PAGE 5 -->
+<div class="page">
+  <h1>Do you believe in small secrets? ✨</h1>
+  <button class="yes" onclick="nextPage()">Yes 🤍</button>
+</div>
+
+<!-- PAGE 6 -->
+<div class="page">
+  <h1>Because this is one of them 😄</h1>
+  <button class="yes" onclick="nextPage()">Tell me 😳</button>
+</div>
+
+<!-- PAGE 7 -->
+<div class="page">
+  <h1>Hi Shy 🌌</h1>
+  <p>
+    I don’t know when or how,<br>
+    but I like you.<br><br>
+    That’s all.<br>
+    No pressure. Just honesty ✨
+  </p>
+</div>
+
+<script>
+  let current = 0;
+  const pages = document.querySelectorAll(".page");
+
+  function nextPage() {
+    pages[current].classList.remove("active");
+    current++;
+    if (current < pages.length) {
+      pages[current].classList.add("active");
+    }
+  }
+
+  // stars
+  for (let i = 0; i < 70; i++) {
+    const star = document.createElement("div");
+    star.className = "star";
+    star.style.width = star.style.height = Math.random() * 2 + "px";
+    star.style.top = Math.random() * window.innerHeight + "px";
+    star.style.left = Math.random() * window.innerWidth + "px";
+    document.body.appendChild(star);
+  }
+</script>
+
+</body>
+    </html>
+
